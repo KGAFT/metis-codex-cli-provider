@@ -1,0 +1,28 @@
+llm_provider:
+  name: codex_cli
+  model: gpt-6.2-astra
+  timeout: 300
+
+metis_engine:
+  max_workers: 1
+  llm_max_retries: 1
+  execution:
+    inputs:
+      review_request:
+        mode: code
+    stages:
+      initialize:
+        outputs:
+          threat_model: threat_model.threat_model
+        nodes:
+          threat_model:
+            capabilities:
+              - memory
+      review:
+        depends_on: [initialize]
+        nodes:
+          simple_llm_review:
+            capabilities:
+              - memory
+          finding_dedup: {}
+          result: {}

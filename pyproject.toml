@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arm-metis-codex"
+version = "0.1.0"
+description = "Use the OpenAI Codex CLI as Arm Metis's chat provider"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["metis>=2.1,<2.2", "langchain-core>=1,<2", "pydantic>=2,<3"]
+
+[project.entry-points."metis.providers"]
+"codex_cli.chat" = "metis_codex.provider:CodexCliProvider"
+
+[tool.setuptools.packages.find]
+where = ["src"]
